@@ -1,0 +1,120 @@
+erDiagram
+    kategori_induk {
+        VARCHAR_10 id_kategori_induk PK
+        VARCHAR_50 nama_kategori_induk UK
+    }
+
+    kategori_alat {
+        VARCHAR_10 id_kategori PK
+        VARCHAR_10 id_kategori_induk FK
+        VARCHAR_60 nama_kategori UK
+    }
+
+    alat {
+        VARCHAR_10 id_alat PK
+        VARCHAR_10 id_kategori FK
+        VARCHAR_100 nama_alat UK
+        VARCHAR_40 ukuran_kapasitas
+        INT tarif_harian
+        INT stok
+        ENUM status_alat
+    }
+
+    kelengkapan_alat {
+        INT id_kelengkapan PK
+        VARCHAR_10 id_alat FK
+        VARCHAR_80 nama_komponen
+    }
+
+    pelanggan {
+        VARCHAR_10 id_pelanggan PK
+        VARCHAR_100 nama_pelanggan
+        VARCHAR_120 email UK
+        VARCHAR_150 alamat_jalan
+        VARCHAR_60 kecamatan
+        VARCHAR_60 kota
+    }
+
+    pelanggan_telepon {
+        INT id_telepon PK
+        VARCHAR_10 id_pelanggan FK
+        VARCHAR_20 no_hp UK
+    }
+
+    member {
+        VARCHAR_15 no_member PK
+        VARCHAR_10 id_pelanggan FK
+        DATE tanggal_daftar
+        ENUM level_member
+        INT poin_member
+    }
+
+    petugas {
+        VARCHAR_10 id_petugas PK
+        VARCHAR_100 nama_petugas
+        VARCHAR_20 no_hp UK
+        ENUM shift_petugas
+    }
+
+    layanan_tambahan {
+        VARCHAR_10 id_layanan PK
+        VARCHAR_80 nama_layanan UK
+        INT biaya_layanan
+    }
+
+    transaksi_sewa {
+        VARCHAR_15 id_sewa PK
+        VARCHAR_10 id_pelanggan FK
+        DATE tanggal_sewa
+        DATE tanggal_rencana_kembali
+        DATE tanggal_kembali_aktual
+        ENUM status_sewa
+        VARCHAR_100 tujuan_pendakian
+        ENUM metode_bayar
+        INT uang_jaminan
+        INT denda_keterlambatan
+        INT total_bayar
+    }
+
+    detail_sewa {
+        VARCHAR_15 id_sewa PK,FK
+        VARCHAR_10 id_alat PK,FK
+        INT qty
+        INT tarif_saat_sewa
+        ENUM kondisi_kembali
+        INT denda_kerusakan
+    }
+
+    transaksi_petugas {
+        VARCHAR_15 id_sewa PK,FK
+        VARCHAR_10 id_petugas PK,FK
+    }
+
+    transaksi_layanan {
+        VARCHAR_15 id_sewa PK,FK
+        VARCHAR_10 id_layanan PK,FK
+        INT biaya_saat_sewa
+    }
+
+    log_perubahan_tarif {
+        INT id_log PK
+        VARCHAR_10 id_alat FK
+        INT tarif_lama
+        INT tarif_baru
+        DATETIME waktu_perubahan
+        VARCHAR_100 diubah_oleh
+    }
+
+    kategori_induk ||--|{ kategori_alat : "mengelompokkan"
+    kategori_alat ||--o{ alat : "memiliki (Filter Air=0)"
+    alat ||--o{ kelengkapan_alat : "mempunyai komponen"
+    pelanggan ||--o{ pelanggan_telepon : "memiliki no HP"
+    pelanggan ||--o| member : "terdaftar sebagai"
+    pelanggan ||--o{ transaksi_sewa : "melakukan sewa"
+    transaksi_sewa ||--|{ detail_sewa : "memuat item"
+    alat ||--o{ detail_sewa : "disewa pada"
+    transaksi_sewa ||--|{ transaksi_petugas : "dilayani oleh"
+    petugas ||--o{ transaksi_petugas : "menangani"
+    transaksi_sewa ||--o{ transaksi_layanan : "menggunakan"
+    layanan_tambahan ||--o{ transaksi_layanan : "dipilih pada"
+    alat ||--o{ log_perubahan_tarif : "dicatat perubahannya"

@@ -1,0 +1,190 @@
+<mxfile host="app.diagrams.net" modified="2026-12-27T15:40:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="pdm-rental-hiking" name="PDM db_rental_hiking (14 Tabel)">
+    <mxGraphModel dx="1680" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Judul Diagram -->
+        <mxCell id="title" value="PHYSICAL DATA MODEL (PDM) - PUNCAKNUSA OUTDOOR (db_rental_hiking, 14 TABEL 3NF, InnoDB)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1280" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="MariaDB 10.4.32 | utf8mb4_unicode_ci | Semua FK: ON UPDATE CASCADE | Master/Histori: ON DELETE RESTRICT | Anak Murni: ON DELETE CASCADE | Termasuk uang_jaminan &amp; idx_transaksi_tanggal" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#374151;" vertex="1" parent="1">
+          <mxGeometry x="40" y="56" width="1460" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ZONA 1: KATALOG ALAT (Biru Pastel) -->
+        <mxCell id="zone_katalog" value="ZONA 1: KATALOG &amp; KELENGKAPAN ALAT" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#EFF6FF;strokeColor=#93C5FD;fontStyle=1;fontSize=13;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="95" width="980" height="510" as="geometry" />
+        </mxCell>
+
+        <!-- ZONA 2: PELANGGAN & MEMBER (Hijau Pastel) -->
+        <mxCell id="zone_pelanggan" value="ZONA 2: PELANGGAN, TELEPON &amp; MEMBER" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#ECFDF5;strokeColor=#6EE7B7;fontStyle=1;fontSize=13;fontColor=#047857;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="95" width="980" height="510" as="geometry" />
+        </mxCell>
+
+        <!-- ZONA 3: TRANSAKSI & OPERASIONAL (Amber Pastel) -->
+        <mxCell id="zone_transaksi" value="ZONA 3: TRANSAKSI SEWA, DETAIL, PETUGAS &amp; LAYANAN" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#FFFBEB;strokeColor=#FCD34D;fontStyle=1;fontSize=13;fontColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="40" y="635" width="1530" height="620" as="geometry" />
+        </mxCell>
+
+        <!-- ZONA 4: AUDIT TARIF (Ungu Pastel) -->
+        <mxCell id="zone_audit" value="ZONA 4: AUDIT PERUBAHAN TARIF" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#FAF5FF;strokeColor=#D8B4FE;fontStyle=1;fontSize=13;fontColor=#7E22CE;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="635" width="430" height="620" as="geometry" />
+        </mxCell>
+
+        <!-- 1. kategori_induk -->
+        <mxCell id="t_ki" value="&lt;b&gt;kategori_induk&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_kategori_induk : VARCHAR(10)&lt;br/&gt;&lt;b&gt;UQ&lt;/b&gt; nama_kategori_induk : VARCHAR(50)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="70" y="150" width="270" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- 2. kategori_alat -->
+        <mxCell id="t_ka" value="&lt;b&gt;kategori_alat&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_kategori : VARCHAR(10)&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; id_kategori_induk : VARCHAR(10)&lt;br/&gt;&lt;b&gt;UQ&lt;/b&gt; nama_kategori : VARCHAR(60)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="70" y="340" width="270" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- 3. alat -->
+        <mxCell id="t_alat" value="&lt;b&gt;alat&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_alat : VARCHAR(10)&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; id_kategori : VARCHAR(10)&lt;br/&gt;&lt;b&gt;UQ&lt;/b&gt; nama_alat : VARCHAR(100)&lt;br/&gt;ukuran_kapasitas : VARCHAR(40)&lt;br/&gt;tarif_harian : INT (CHECK &gt; 0)&lt;br/&gt;stok : INT (CHECK &gt;= 0)&lt;br/&gt;status_alat : ENUM('Tersedia','Perawatan','Nonaktif')" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="290" width="320" height="175" as="geometry" />
+        </mxCell>
+
+        <!-- 4. kelengkapan_alat -->
+        <mxCell id="t_kel" value="&lt;b&gt;kelengkapan_alat&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_kelengkapan : INT AI&lt;br/&gt;&lt;b&gt;FK,UQ&lt;/b&gt; id_alat : VARCHAR(10)&lt;br/&gt;&lt;b&gt;UQ&lt;/b&gt; nama_komponen : VARCHAR(80)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="450" y="140" width="300" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- 5. pelanggan -->
+        <mxCell id="t_plg" value="&lt;b&gt;pelanggan&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_pelanggan : VARCHAR(10)&lt;br/&gt;nama_pelanggan : VARCHAR(100)&lt;br/&gt;&lt;b&gt;UQ&lt;/b&gt; email : VARCHAR(120) NULL&lt;br/&gt;alamat_jalan : VARCHAR(150)&lt;br/&gt;kecamatan : VARCHAR(60)&lt;br/&gt;kota : VARCHAR(60)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="220" width="290" height="155" as="geometry" />
+        </mxCell>
+
+        <!-- 6. pelanggan_telepon -->
+        <mxCell id="t_telp" value="&lt;b&gt;pelanggan_telepon&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_telepon : INT AI&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; id_pelanggan : VARCHAR(10)&lt;br/&gt;&lt;b&gt;UQ&lt;/b&gt; no_hp : VARCHAR(20)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="150" width="290" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- 7. member -->
+        <mxCell id="t_mem" value="&lt;b&gt;member&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; no_member : VARCHAR(15)&lt;br/&gt;&lt;b&gt;FK,UQ&lt;/b&gt; id_pelanggan : VARCHAR(10)&lt;br/&gt;tanggal_daftar : DATE&lt;br/&gt;level_member : ENUM('Silver','Gold','Platinum')&lt;br/&gt;poin_member : INT (CHECK &gt;= 0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="340" width="320" height="135" as="geometry" />
+        </mxCell>
+
+        <!-- 8. detail_sewa -->
+        <mxCell id="t_detail" value="&lt;b&gt;detail_sewa&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK,FK&lt;/b&gt; id_sewa : VARCHAR(15)&lt;br/&gt;&lt;b&gt;PK,FK&lt;/b&gt; id_alat : VARCHAR(10)&lt;br/&gt;qty : INT (CHECK &gt; 0)&lt;br/&gt;tarif_saat_sewa : INT (CHECK &gt; 0)&lt;br/&gt;kondisi_kembali : ENUM('Belum Kembali','Baik','Rusak Ringan','Rusak Berat')&lt;br/&gt;denda_kerusakan : INT (CHECK &gt;= 0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="740" width="370" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- 9. transaksi_sewa -->
+        <mxCell id="t_sewa" value="&lt;b&gt;transaksi_sewa&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_sewa : VARCHAR(15)&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; id_pelanggan : VARCHAR(10)&lt;br/&gt;&lt;b&gt;IDX&lt;/b&gt; tanggal_sewa : DATE (idx_transaksi_tanggal)&lt;br/&gt;tanggal_rencana_kembali : DATE (CHECK &gt; tanggal_sewa)&lt;br/&gt;tanggal_kembali_aktual : DATE NULL&lt;br/&gt;status_sewa : ENUM('Dipinjam','Selesai','Dibatalkan')&lt;br/&gt;tujuan_pendakian : VARCHAR(100)&lt;br/&gt;metode_bayar : ENUM('Cash','QRIS','Transfer')&lt;br/&gt;uang_jaminan : INT (CHECK &gt;= 0) [ALTER]&lt;br/&gt;denda_keterlambatan : INT (CHECK &gt;= 0)&lt;br/&gt;total_bayar : INT (CHECK &gt;= 0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="550" y="720" width="350" height="250" as="geometry" />
+        </mxCell>
+
+        <!-- 10. transaksi_petugas -->
+        <mxCell id="t_trptg" value="&lt;b&gt;transaksi_petugas&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK,FK&lt;/b&gt; id_sewa : VARCHAR(15)&lt;br/&gt;&lt;b&gt;PK,FK&lt;/b&gt; id_petugas : VARCHAR(10)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="720" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- 11. petugas -->
+        <mxCell id="t_ptg" value="&lt;b&gt;petugas&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_petugas : VARCHAR(10)&lt;br/&gt;nama_petugas : VARCHAR(100)&lt;br/&gt;&lt;b&gt;UQ&lt;/b&gt; no_hp : VARCHAR(20)&lt;br/&gt;shift_petugas : ENUM('Pagi','Sore')" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="700" width="250" height="125" as="geometry" />
+        </mxCell>
+
+        <!-- 12. transaksi_layanan -->
+        <mxCell id="t_trlyn" value="&lt;b&gt;transaksi_layanan&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK,FK&lt;/b&gt; id_sewa : VARCHAR(15)&lt;br/&gt;&lt;b&gt;PK,FK&lt;/b&gt; id_layanan : VARCHAR(10)&lt;br/&gt;biaya_saat_sewa : INT (CHECK &gt;= 0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="990" y="920" width="230" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- 13. layanan_tambahan -->
+        <mxCell id="t_lyn" value="&lt;b&gt;layanan_tambahan&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_layanan : VARCHAR(10)&lt;br/&gt;&lt;b&gt;UQ&lt;/b&gt; nama_layanan : VARCHAR(80)&lt;br/&gt;biaya_layanan : INT (CHECK &gt; 0)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="910" width="250" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- 14. log_perubahan_tarif -->
+        <mxCell id="t_log" value="&lt;b&gt;log_perubahan_tarif&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK&lt;/b&gt; id_log : INT AI&lt;br/&gt;&lt;b&gt;FK&lt;/b&gt; id_alat : VARCHAR(10)&lt;br/&gt;tarif_lama : INT (CHECK &gt; 0)&lt;br/&gt;tarif_baru : INT (CHECK &gt; 0)&lt;br/&gt;waktu_perubahan : DATETIME&lt;br/&gt;diubah_oleh : VARCHAR(100)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="790" width="310" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- RELASI CROW'S FOOT AKURAT -->
+        <!-- kategori_induk 1 to 1..N kategori_alat -->
+        <mxCell id="f_ki_ka" value="RESTRICT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeColor=#1D4ED8;fontSize=10;" edge="1" parent="1" source="t_ki" target="t_ka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- kategori_alat 1 to 0..N alat (Filter Air = 0) -->
+        <mxCell id="f_ka_alat" value="RESTRICT (o{)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#1D4ED8;fontSize=10;" edge="1" parent="1" source="t_ka" target="t_alat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- alat 1 to 0..N kelengkapan_alat -->
+        <mxCell id="f_alat_kel" value="CASCADE (o{)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#1D4ED8;fontSize=10;" edge="1" parent="1" source="t_alat" target="t_kel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- pelanggan 1 to 0..N pelanggan_telepon -->
+        <mxCell id="f_plg_telp" value="CASCADE (o{)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#047857;fontSize=10;" edge="1" parent="1" source="t_plg" target="t_telp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- pelanggan 1 to 0..1 member -->
+        <mxCell id="f_plg_mem" value="CASCADE (o|)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToOne;strokeColor=#047857;fontSize=10;" edge="1" parent="1" source="t_plg" target="t_mem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- pelanggan 1 to 0..N transaksi_sewa -->
+        <mxCell id="f_plg_sewa" value="RESTRICT (o{)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#047857;fontSize=10;" edge="1" parent="1" source="t_plg" target="t_sewa">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1235" y="560" />
+              <mxPoint x="725" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- alat 1 to 0..N detail_sewa -->
+        <mxCell id="f_alat_detail" value="RESTRICT (o{)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#B45309;fontSize=10;" edge="1" parent="1" source="t_alat" target="t_detail">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="550" />
+              <mxPoint x="265" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- transaksi_sewa 1 to 1..N detail_sewa -->
+        <mxCell id="f_sewa_detail" value="CASCADE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeColor=#B45309;fontSize=10;" edge="1" parent="1" source="t_sewa" target="t_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- transaksi_sewa 1 to 1..N transaksi_petugas -->
+        <mxCell id="f_sewa_trptg" value="CASCADE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERoneToMany;strokeColor=#B45309;fontSize=10;" edge="1" parent="1" source="t_sewa" target="t_trptg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- petugas 1 to 0..N transaksi_petugas -->
+        <mxCell id="f_ptg_trptg" value="RESTRICT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#B45309;fontSize=10;" edge="1" parent="1" source="t_ptg" target="t_trptg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- transaksi_sewa 1 to 0..N transaksi_layanan -->
+        <mxCell id="f_sewa_trlyn" value="CASCADE (o{)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#B45309;fontSize=10;" edge="1" parent="1" source="t_sewa" target="t_trlyn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- layanan_tambahan 1 to 0..N transaksi_layanan -->
+        <mxCell id="f_lyn_trlyn" value="RESTRICT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#B45309;fontSize=10;" edge="1" parent="1" source="t_lyn" target="t_trlyn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- alat 1 to 0..N log_perubahan_tarif -->
+        <mxCell id="f_alat_log" value="RESTRICT (o{)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;strokeColor=#7E22CE;fontSize=10;" edge="1" parent="1" source="t_alat" target="t_log">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="377" />
+              <mxPoint x="900" y="615" />
+              <mxPoint x="1815" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

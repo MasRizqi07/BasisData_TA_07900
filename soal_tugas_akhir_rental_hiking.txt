@@ -1,0 +1,95 @@
+TUGAS AKHIR PRAKTIKUM BASIS DATA
+
+STUDI KASUS
+Sistem Pengelolaan Penyewaan Perlengkapan Pendakian ("PuncakNusa Outdoor")
+
+DESKRIPSI
+PuncakNusa Outdoor melayani penyewaan perlengkapan camping, pendakian, dan
+dapur outdoor bagi para pendaki, mulai dari tenda, sleeping bag, dan carrier
+hingga kompor portable. Usaha ini juga menyediakan program member serta layanan
+pendukung seperti porter dan antar-jemput basecamp.
+
+Menjelang musim pendakian, jumlah penyewa meningkat tajam, sementara semua
+data masih ditumpuk dalam satu lembar Excel. Akibatnya data pelanggan tertulis
+berulang, beberapa nilai digabung dalam satu sel, jumlah alat yang tersedia
+sulit dipastikan, keterlambatan pengembalian sering luput dari perhitungan,
+dan pemilik kesulitan mengetahui jenis alat yang paling menghasilkan.
+
+Anda berperan sebagai pengembang basis data. Rancang dan bangun basis data
+relasional `db_rental_hiking` berdasarkan data mentah yang tersedia, lengkap
+dengan otomatisasi di sisi database.
+
+RAW DATA
+raw_data_rental_hiking.xlsx
+
+KETENTUAN BISNIS
+- Lama sewa = Tanggal_Rencana_Kembali - Tanggal_Sewa (dalam hari).
+- Denda keterlambatan Rp20.000 per hari untuk setiap transaksi.
+- Total bayar = biaya sewa (tarif x qty x lama sewa) + biaya layanan tambahan
+  + denda kerusakan + denda keterlambatan.
+- Transaksi berstatus "Dibatalkan" bernilai Rp0.
+- Tarif yang berlaku pada saat transaksi harus tetap tersimpan sebagai riwayat.
+
+KEBUTUHAN SISTEM
+
+1. Informasi Ketersediaan Alat
+   Pemilik ingin memantau seluruh alat beserta kategori induk, kategori alat,
+   ukuran/kapasitas, tarif harian, stok, dan keterangan stok:
+   "Kosong" jika 0, "Terbatas" jika 1 sampai 3, dan "Aman" jika lebih dari 3.
+   Urutkan berdasarkan kategori induk, kemudian tarif harian tertinggi.
+
+2. Riwayat Penyewaan Pelanggan
+   Tampilkan rincian setiap penyewaan: pelanggan, level member (pelanggan
+   non-member tetap muncul dengan keterangan "Non-Member"), tujuan pendakian,
+   alat yang disewa, qty, lama sewa, subtotal, jumlah hari terlambat, dan
+   status penyewaan.
+
+3. Alat dan Pelanggan yang Belum Aktif
+   Sajikan daftar alat yang belum pernah disewa serta daftar pelanggan
+   terdaftar yang belum pernah menyewa.
+
+4. Analisis Pendapatan per Kategori
+   Tampilkan setiap kategori alat beserta jumlah transaksi selesai, total unit
+   tersewa, total pendapatan sewa, dan peringkat pendapatannya. Kategori tanpa
+   transaksi selesai tetap harus muncul.
+
+5. Pemeliharaan Katalog
+   - Terapkan kenaikan tarif harian 10% hanya untuk kategori "Tenda", tanpa
+     memengaruhi nilai transaksi yang sudah tercatat.
+   - Buat satu mekanisme yang menambah stok jika alat sudah terdaftar, atau
+     memasukkan alat baru jika belum ada.
+   - Sediakan view alat siap sewa (status "Tersedia" dan stok lebih dari 0)
+     yang dapat diperbarui, dan tolak perubahan yang membuat baris keluar dari
+     kriteria view.
+
+6. Otomatisasi dan Audit
+   - Hitung denda keterlambatan secara otomatis saat alat dikembalikan.
+   - Tolak penyewaan jika stok tidak cukup atau status alat bukan "Tersedia".
+   - Kurangi stok saat alat disewa, dan kembalikan stok saat transaksi
+     dibatalkan atau alat sudah dikembalikan.
+   - Catat setiap perubahan tarif (tarif lama, tarif baru, waktu, dan user).
+
+7. Keandalan dan Performa
+   - Buat proses penyewaan beberapa alat sekaligus sebagai satu transaksi
+     atomik. Jika satu item gagal, seluruh transaksi dibatalkan. Proses harus
+     aman ketika dua petugas menyewakan alat yang sama secara bersamaan.
+   - Tambahkan index untuk pencarian riwayat penyewaan berdasarkan rentang
+     tanggal, lalu bandingkan rencana eksekusi (EXPLAIN) sebelum dan sesudahnya.
+
+KETENTUAN PENGERJAAN
+- Normalisasikan data mentah minimal sampai 3NF dan jelaskan tahapannya.
+- Sertakan diagram PDM yang dibuat dengan draw.io.
+- Terapkan constraint serta aksi relasi (ON UPDATE / ON DELETE) yang tepat.
+- Lakukan skenario perubahan struktur: tambahkan atribut `uang_jaminan` pada
+  tabel transaksi penyewaan.
+- Seluruh query laporan (kebutuhan 1 sampai 4) wajib disimpan sebagai VIEW.
+- Data uji boleh ditambahkan tanpa menghapus data dasar dari file Excel.
+- Setiap bagian sistem wajib didemokan dan dijelaskan pada sesi Tes Akhir.
+
+NILAI TAMBAHAN (OPSIONAL)
+Bangun aplikasi web sederhana dengan PHP native yang terhubung ke
+`db_rental_hiking`, berisi:
+- CRUD alat dan pelanggan dengan fitur pencarian dan pagination;
+- form transaksi penyewaan multi-item;
+- halaman laporan yang mengambil data dari view.
+Aplikasi harus aman dari SQL Injection dan XSS.
