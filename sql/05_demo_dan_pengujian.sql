@@ -106,7 +106,7 @@ FROM alat WHERE id_alat IN ('ALT005', 'ALT003', 'ALT006');
 --         layanan Rp40.000, total awal Rp1.065.000.
 -- Jika kembali 2026-09-30 (telat 2 hari -> denda Rp40.000):
 --   - Tanpa denda rusak: total_bayar = 1.065.000 + 40.000 = 1.105.000.
---   - Dengan rusak ringan Rp15.000 pada ALT017: total_bayar = 1.120.000.
+--   - Dengan rusak ringan Rp25.000 pada ALT017: total_bayar = 1.130.000.
 -- =============================================================================
 SELECT id_sewa, tanggal_sewa, tanggal_rencana_kembali, status_sewa, denda_keterlambatan, total_bayar
 FROM transaksi_sewa WHERE id_sewa = 'SW-080';
@@ -119,7 +119,7 @@ WHERE ds.id_sewa = 'SW-080';
 CALL sp_kembalikan_transaksi(
     'SW-080',
     '2026-09-30',
-    '[{"id_alat":"ALT005","kondisi_kembali":"Baik","denda_kerusakan":0},{"id_alat":"ALT017","kondisi_kembali":"Rusak Ringan","denda_kerusakan":15000}]'
+    '[{"id_alat":"ALT005","kondisi_kembali":"Baik","denda_kerusakan":0},{"id_alat":"ALT017","kondisi_kembali":"Rusak Ringan","denda_kerusakan":25000}]'
 );
 
 -- OPSI 2 (CATATAN UPDATE MANUAL):

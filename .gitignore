@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+~$*.xlsx
+~$*.pptx
+
+# Empty/broken temporary SQL dumps
+backup/db_rental_hiking_20261227_230046.sql

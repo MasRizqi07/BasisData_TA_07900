@@ -1,6 +1,16 @@
 # Dokumentasi Normalisasi (UNF -> 1NF -> 2NF -> 3NF)
 **Studi Kasus 2: PuncakNusa Outdoor (`db_rental_hiking`)**
 
+```mermaid
+flowchart TD
+    UNF["UNF: 1 Sheet Excel Datar (32 kolom, 90 transaksi + 7 orphan)\nMulti-value HP, Petugas, Alat, Kelengkapan (| ; ,), Layanan, Alamat Komposit"]
+    NF1["1NF: Nilai Atomik & Primary Key\nPecah HP -> pelanggan_telepon | Kelengkapan -> kelengkapan_alat\nPecah Alamat -> jalan, kecamatan, kota | Email kosong -> NULL"]
+    NF2["2NF: Eliminasi Partial Dependency\nPisah header transaksi_sewa, master alat, petugas, layanan_tambahan\nSisakan detail_sewa (qty, tarif_saat_sewa, kondisi, denda), transaksi_petugas, transaksi_layanan"]
+    NF3["3NF: Eliminasi Transitive Dependency + Audit\nPisah kategori_induk -> kategori_alat -> alat\nPisah pelanggan -> member (1:0..1) + log_perubahan_tarif\nHasil: 14 Tabel InnoDB 3NF"]
+
+    UNF --> NF1 --> NF2 --> NF3
+```
+
 ---
 
 ## 1. Kondisi Awal Data Mentah (UNF / Unnormalized Form)

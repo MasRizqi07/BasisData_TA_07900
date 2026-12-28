@@ -1,6 +1,8 @@
 # Panduan Live Demo 15 Menit Tanpa PPT (Lab LCSE)
 **Kamis, 31 Desember 2026 | 14:20 WIB | Studi Kasus 2: PuncakNusa Outdoor (`db_rental_hiking`)**
 
+> **Referensi Pendamping:** [README.md](README.md) | [Galeri 12 Screenshot Web](docs/WEB_APP_SHOWCASE.md) | [Arsitektur & Concurrency](docs/DATABASE_ARCHITECTURE.md) | [Normalisasi 3NF](diagram/normalisasi_3nf.md) | [Spesifikasi ERD](diagram/erd_db_rental_hiking.md)
+
 ---
 
 ## 0. Persiapan 10 Menit Sebelum Dipanggil
@@ -15,8 +17,8 @@
      ```powershell
      & "C:\xampp\mysql\bin\mysql.exe" -u root db_rental_hiking
      ```
-   - **Jendela 2 (PowerShell B):** login `mysql` yang sama (khusus demo concurrency menit 10).
-   - **Jendela 3 (draw.io Desktop / Browser):** buka `diagram/PDM_db_rental_hiking.drawio` dan `diagram/CDM_db_rental_hiking.drawio`.
+   - **Jendela 2 (PowerShell B):** siapkan untuk demo concurrency menit 10 (jalankan dengan `--force` jika pipe file, atau login `mysql --force`).
+   - **Jendela 3 (draw.io Desktop / Browser):** buka `diagram/ERD_db_rental_hiking.drawio`, `diagram/PDM_db_rental_hiking.drawio`, dan `diagram/CDM_db_rental_hiking.drawio`.
    - **Jendela 4 (Browser):** tab `http://localhost/puncaknusa/` (jika mendemokan Bonus Web PHP) dan `http://localhost/phpmyadmin/`.
 
 > **ATURAN URUTAN WAJIB (JANGAN DILANGGAR SAAT DEMO):**
@@ -85,11 +87,11 @@ Poin yang ditekankan ke aslab:
      - **Opsi 2 (`UPDATE transaksi_sewa` manual):** trigger `BEFORE UPDATE` tetap menghitung denda keterlambatan & `total_bayar`, serta `AFTER UPDATE` mengembalikan stok, namun `detail_sewa.kondisi_kembali` tetap `'Belum Kembali'` jika tidak diperbarui terpisah.
    - Eksekusi Opsi 1:
      ```sql
-     CALL sp_kembalikan_transaksi('SW-080','2026-09-30','[{"id_alat":"ALT005","kondisi_kembali":"Baik","denda_kerusakan":0},{"id_alat":"ALT017","kondisi_kembali":"Rusak Ringan","denda_kerusakan":15000}]');
+     CALL sp_kembalikan_transaksi('SW-080','2026-09-30','[{"id_alat":"ALT005","kondisi_kembali":"Baik","denda_kerusakan":0},{"id_alat":"ALT017","kondisi_kembali":"Rusak Ringan","denda_kerusakan":25000}]');
      SELECT id_sewa, status_sewa, denda_keterlambatan, total_bayar FROM transaksi_sewa WHERE id_sewa = 'SW-080';
      SELECT id_alat, stok FROM alat WHERE id_alat IN ('ALT005','ALT017');
      ```
-     Tunjukkan denda telat `Rp40.000` (2 hari), rusak `Rp15.000`, total `Rp1.120.000`, stok `ALT005` `0->1`, `ALT017` `2->4`.
+     Tunjukkan denda telat `Rp40.000` (2 hari), rusak ringan `Rp25.000` (konsisten dengan nominal `Rusak Ringan` di dataset Excel), total `Rp1.130.000`, stok `ALT005` `0->1`, `ALT017` `2->4`.
    - Buktikan **double-restore guard**: `UPDATE transaksi_sewa SET uang_jaminan = 100000 WHERE id_sewa = 'SW-080';` -> stok tidak bertambah lagi!
 3. **Pembatalan `SW-089`:**
    ```sql
@@ -109,9 +111,15 @@ Poin yang ditekankan ke aslab:
    ```
    Header batal tersimpan dan stok `ALT011` tetap utuh.
 2. **Concurrency 2 PowerShell (`ALT020` `Tenda Ultralight Solo`, `stok = 1`):**
-   - Jalankan `source D:/MY CODE/02-campus/BasisData_TA_07900/sql/demo_concurrency_sesi_A.sql` di PowerShell A.
-   - 2 detik kemudian jalankan `source D:/MY CODE/02-campus/BasisData_TA_07900/sql/demo_concurrency_sesi_B.sql` di PowerShell B.
-   - Tunjukkan B menunggu lock `FOR UPDATE`, lalu saat A `COMMIT`, B otomatis ditolak (`stok alat tidak mencukupi`).
+   - Di PowerShell A (tarif diambil dinamis dari tabel `alat`, bukan hardcoded):
+     ```powershell
+     Get-Content -Raw -Encoding UTF8 "D:\MY CODE\02-campus\BasisData_TA_07900\sql\demo_concurrency_sesi_A.sql" | & "C:\xampp\mysql\bin\mysql.exe" -u root --default-character-set=utf8mb4
+     ```
+   - 2 sampai 3 detik kemudian, di PowerShell B (pakai `--force` agar verifikasi pasca-error ikut tercetak):
+     ```powershell
+     Get-Content -Raw -Encoding UTF8 "D:\MY CODE\02-campus\BasisData_TA_07900\sql\demo_concurrency_sesi_B.sql" | & "C:\xampp\mysql\bin\mysql.exe" -u root --force --default-character-set=utf8mb4
+     ```
+   - Tunjukkan B menunggu lock `FOR UPDATE`, lalu saat A `COMMIT`, B otomatis ditolak (`ERROR 1644: stok alat tidak mencukupi`) dengan `ada_sw_race_b = 0` dan `stok = 0`.
 3. **Perbandingan `EXPLAIN` (Kebutuhan 7b):**
    ```sql
    EXPLAIN SELECT id_sewa, id_pelanggan, tanggal_sewa, status_sewa, total_bayar FROM transaksi_sewa WHERE tanggal_sewa BETWEEN '2026-08-01' AND '2026-08-10';

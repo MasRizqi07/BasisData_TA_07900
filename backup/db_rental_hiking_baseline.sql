@@ -1331,4 +1331,4 @@ USE `db_rental_hiking`;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-27 22:43:59
+-- Dump completed on 2026-12-28 22:40:38
